@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project xmlns:con="http://eviware.com/soapui/config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Compás" resourceRoot="${projectDir}">
+ <con:settings/>
+ <con:interface xsi:type="con:WsdlInterface" name="AcademiaSoap" type="wsdl" bindingName="{urn:academia}AcademiaSoap" soapVersion="1_1" definition="file:${projectDir}/src/main/resources/inscripciones.wsdl">
+  <con:settings/><con:endpoints><con:endpoint>http://localhost:8080/soap/inscripciones</con:endpoint></con:endpoints>
+  <con:operation name="consultarInscripcionPorCodigo" bindingOperationName="consultarInscripcionPorCodigo" action="urn:consulta" type="Request-Response" isOneWay="false">
+   <con:settings/>
+   <con:call name="INS-0001">
+    <con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers"><![CDATA[<xml-fragment xmlns:con="http://eviware.com/soapui/config"><con:entry key="Cookie" value="JSESSIONID=${#Project#sesion}"/></xml-fragment>]]></con:setting></con:settings>
+    <con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/soap/inscripciones</con:endpoint>
+    <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:a="urn:academia">
+ <soapenv:Body><a:consultarInscripcionPorCodigo><a:codigo>INS-0001</a:codigo></a:consultarInscripcionPorCodigo></soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+   </con:call>
+   <con:call name="INS-9999">
+    <con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers"><![CDATA[<xml-fragment xmlns:con="http://eviware.com/soapui/config"><con:entry key="Cookie" value="JSESSIONID=${#Project#sesion}"/></xml-fragment>]]></con:setting></con:settings>
+    <con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8080/soap/inscripciones</con:endpoint>
+    <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:a="urn:academia">
+ <soapenv:Body><a:consultarInscripcionPorCodigo><a:codigo>INS-9999</a:codigo></a:consultarInscripcionPorCodigo></soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+   </con:call>
+  </con:operation>
+ </con:interface>
+ <con:properties><con:property><con:name>sesion</con:name><con:value/></con:property></con:properties>
+</con:soapui-project>

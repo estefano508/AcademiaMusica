@@ -1,0 +1,457 @@
+{
+  "info": {
+    "name": "Compás · Tema 3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET inscripciones · 401",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/inscripciones",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Restaurante-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\",()=>pm.response.to.have.status(401))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. POST auth/login · 200",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Restaurante-Request",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"ClaveAdmin26!\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. GET cursos · 200",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/cursos",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Restaurante-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. GET inscripciones · 200",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/inscripciones",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Restaurante-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. GET inscripciones/0 · 404",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/inscripciones/0",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Restaurante-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. POST inscripciones · 400",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/v1/inscripciones",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Restaurante-Request",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"INS-9876\",\n  \"estudianteNombre\": \"Demo Musical\",\n  \"cedula\": \"123\",\n  \"fechaInscripcion\": \"2026-12-15\",\n  \"valor\": 0,\n  \"estado\": \"ACTIVA\",\n  \"cursoId\": 2\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. POST inscripciones · 409",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/v1/inscripciones",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Restaurante-Request",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"INS-9876\",\n  \"estudianteNombre\": \"Demo Musical\",\n  \"cedula\": \"0012345678\",\n  \"fechaInscripcion\": \"2026-12-15\",\n  \"valor\": 0,\n  \"estado\": \"ACTIVA\",\n  \"cursoId\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\",()=>pm.response.to.have.status(409))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. POST inscripciones · 201",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/v1/inscripciones",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Restaurante-Request",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"INS-9876\",\n  \"estudianteNombre\": \"Demo Musical\",\n  \"cedula\": \"0012345678\",\n  \"fechaInscripcion\": \"2026-12-15\",\n  \"valor\": 0,\n  \"estado\": \"ACTIVA\",\n  \"cursoId\": 2\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201))",
+              "pm.collectionVariables.set(\"id\",pm.response.json().id)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. GET inscripciones/{{id}} · 200",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/inscripciones/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Restaurante-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. PUT inscripciones/{{id}} · 200",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/v1/inscripciones/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Restaurante-Request",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"INS-9876\",\n  \"estudianteNombre\": \"Demo Musical\",\n  \"cedula\": \"0012345678\",\n  \"fechaInscripcion\": \"2026-12-15\",\n  \"valor\": 33,\n  \"estado\": \"ACTIVA\",\n  \"cursoId\": 2\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11. POST auth/login · 200",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Restaurante-Request",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"secretaria\",\n  \"password\": \"ClaveMusic26!\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12. DELETE inscripciones/{{id}} · 403",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/api/v1/inscripciones/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Restaurante-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\",()=>pm.response.to.have.status(403))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13. POST auth/login · 200",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Restaurante-Request",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"ClaveAdmin26!\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14. DELETE inscripciones/{{id}} · 204",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/api/v1/inscripciones/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Restaurante-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204))"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15. POST auth/logout · 204",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/v1/auth/logout",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Restaurante-Request",
+            "value": "1"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\",()=>pm.response.to.have.status(204))"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
