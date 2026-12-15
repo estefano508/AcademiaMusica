@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="urn:academia"
+ xmlns:x="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="urn:academia">
+ <types><x:schema targetNamespace="urn:academia" elementFormDefault="qualified">
+  <x:element name="consultarInscripcionPorCodigo"><x:complexType><x:sequence>
+   <x:element name="codigo" type="x:string"/>
+  </x:sequence></x:complexType></x:element>
+  <x:element name="consultarInscripcionPorCodigoResponse"><x:complexType><x:sequence>
+   <x:element name="id" type="x:long"/>
+   <x:element name="codigo" type="x:string"/>
+   <x:element name="estudianteNombre" type="x:string"/>
+   <x:element name="cedula" type="x:string"/>
+   <x:element name="fechaInscripcion" type="x:date"/>
+   <x:element name="valor" type="x:decimal"/>
+   <x:element name="estado" type="x:string"/>
+   <x:element name="cursoId" type="x:long"/>
+   <x:element name="cursoNombre" type="x:string"/>
+  </x:sequence></x:complexType></x:element>
+ </x:schema></types>
+ <message name="Consulta"><part name="parameters" element="tns:consultarInscripcionPorCodigo"/></message>
+ <message name="Resultado"><part name="parameters" element="tns:consultarInscripcionPorCodigoResponse"/></message>
+ <portType name="AcademiaPort"><operation name="consultarInscripcionPorCodigo"><input message="tns:Consulta"/><output message="tns:Resultado"/></operation></portType>
+ <binding name="AcademiaSoap" type="tns:AcademiaPort">
+  <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+  <operation name="consultarInscripcionPorCodigo"><soap:operation soapAction="urn:consulta"/>
+   <input><soap:body use="literal"/></input><output><soap:body use="literal"/></output>
+  </operation>
+ </binding>
+ <service name="Academia"><port name="AcademiaPort" binding="tns:AcademiaSoap"><soap:address location="http://localhost:8080/soap/inscripciones"/></port></service>
+</definitions>
