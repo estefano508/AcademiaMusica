@@ -1,0 +1,186 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-15T16:13:19.634Z",
+  "__export_source": "academia.local",
+  "resources": [
+    {
+      "_id": "wrk_academia",
+      "parentId": null,
+      "name": "Compás · API local",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_academia",
+      "parentId": "wrk_academia",
+      "name": "Base Environment",
+      "data": {},
+      "_type": "environment"
+    },
+    {
+      "_id": "jar_academia",
+      "parentId": "wrk_academia",
+      "name": "Sesión",
+      "cookies": [],
+      "_type": "cookie_jar"
+    },
+    {
+      "_id": "fld_academia",
+      "parentId": "wrk_academia",
+      "name": "Inscripciones",
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_musica0",
+      "parentId": "fld_academia",
+      "name": "1. Iniciar sesión",
+      "url": "http://localhost:8080/api/v1/auth/login",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"admin\",\n  \"password\": \"ClaveAdmin26!\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "X-Restaurante-Request",
+          "value": "1"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "settingSendCookies": true,
+      "settingStoreCookies": true,
+      "metaSortKey": 1,
+      "_type": "request"
+    },
+    {
+      "_id": "req_musica1",
+      "parentId": "fld_academia",
+      "name": "2. Listar inscripciones",
+      "url": "http://localhost:8080/api/v1/inscripciones",
+      "method": "GET",
+      "body": {},
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "X-Restaurante-Request",
+          "value": "1"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "settingSendCookies": true,
+      "settingStoreCookies": true,
+      "metaSortKey": 2,
+      "_type": "request"
+    },
+    {
+      "_id": "req_musica2",
+      "parentId": "fld_academia",
+      "name": "3. Listar cursos",
+      "url": "http://localhost:8080/api/v1/cursos",
+      "method": "GET",
+      "body": {},
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "X-Restaurante-Request",
+          "value": "1"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "settingSendCookies": true,
+      "settingStoreCookies": true,
+      "metaSortKey": 3,
+      "_type": "request"
+    },
+    {
+      "_id": "req_musica3",
+      "parentId": "fld_academia",
+      "name": "4. Inscripción 1",
+      "url": "http://localhost:8080/api/v1/inscripciones/1",
+      "method": "GET",
+      "body": {},
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "X-Restaurante-Request",
+          "value": "1"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "settingSendCookies": true,
+      "settingStoreCookies": true,
+      "metaSortKey": 4,
+      "_type": "request"
+    },
+    {
+      "_id": "req_musica4",
+      "parentId": "fld_academia",
+      "name": "5. Sesión actual",
+      "url": "http://localhost:8080/api/v1/auth/me",
+      "method": "GET",
+      "body": {},
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "X-Restaurante-Request",
+          "value": "1"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "settingSendCookies": true,
+      "settingStoreCookies": true,
+      "metaSortKey": 5,
+      "_type": "request"
+    },
+    {
+      "_id": "req_musica5",
+      "parentId": "fld_academia",
+      "name": "6. Cerrar sesión",
+      "url": "http://localhost:8080/api/v1/auth/logout",
+      "method": "POST",
+      "body": {},
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "X-Restaurante-Request",
+          "value": "1"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "settingSendCookies": true,
+      "settingStoreCookies": true,
+      "metaSortKey": 6,
+      "_type": "request"
+    }
+  ]
+}

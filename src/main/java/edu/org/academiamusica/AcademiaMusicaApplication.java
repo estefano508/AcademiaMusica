@@ -8,7 +8,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.*;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
-@SpringBootApplication
+// Solo se activan las inscripciones y los componentes de acceso importados.
+@SpringBootApplication(scanBasePackages = "edu.org.academiamusica.inscripciones")
 @Import({AuthController.class, AuthService.class, JdbcUsuarioRepository.class,
         PasswordHashing.class, SessionActivity.class, SessionSecurityFilter.class})
 public class AcademiaMusicaApplication {

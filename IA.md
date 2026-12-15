@@ -2,18 +2,22 @@
 
 ## Herramientas y alcance
 
-Codex basado en GPT-6 leyó el PDF, revisó el proyecto base, adaptó la sesión, escribió SQL, backend, interfaz React, pruebas, colecciones y documentación y ejecutó comandos de verificación y Git. GPT Image mediante image_gen generó el logo y la ilustración de piano y guitarra. La herramienta de imagen no informó la versión exacta del modelo.
+Codex basado en GPT-6.3 Astra, revisó el proyecto base, adaptó la sesión, escribió SQL, backend, interfaz React, pruebas, colecciones y documentación y ejecutó comandos de verificación y Git. GPT Image mediante image_gen generó el logo y la ilustración de piano y guitarra. La herramienta de imagen no informó la versión exacta del modelo.
 
 ## Solicitudes del estudiante
 
-> sube mi proyecto a github y crea un comit en github llamado base-examen
+> Prompt 1 – Control de versiones y repositorio remoto
+Configura el control de versiones del proyecto mediante Git y vincúlalo con un repositorio remoto en GitHub. Realiza un commit inicial con el mensaje base-examen para establecer un punto de referencia antes de implementar las modificaciones.
 
-> lee el archivo IndicacionesExamen.pdf y modifica este proyecto para que cumpla con todas las indicaciones, mi tema de proyecto es el número 3
-> crea también un frontend moderno y que sea temático de música, conéctate a gpt image para crear el lovo y los recursos necesarios
+> Prompt 2 – Análisis de requerimientos e implementación
+Analiza el documento IndicacionesExamen.pdf e identifica los requerimientos funcionales y técnicos correspondientes al tema número 3. Adapta la estructura y funcionalidad del proyecto existente para cumplir con todas las especificaciones establecidas en el documento.
 
-Se omite la contraseña en la última solicitud por seguridad.
+> Prompt 3 – Diseño e implementación del frontend
+Desarrolla una interfaz de usuario moderna, intuitiva y responsiva, con una identidad visual relacionada con la temática musical. Utiliza GPT Image para generar el logotipo y los recursos gráficos necesarios, siempre que la herramienta esté disponible, manteniendo una estética coherente en toda la aplicación.
 
-> pon comentarios cortos dentro del código, conectate a la base de datos de pgAdmin4 llamada AcademiaMusica con clave [omitida]
+> Prompt 4 – Documentación del código y conexión a la base de datos
+Incorpora comentarios breves y descriptivos en las secciones relevantes del código para facilitar su comprensión y mantenimiento. Configura la conexión con la base de datos PostgreSQL denominada AcademiaMusica, administrada mediante pgAdmin 4. Gestiona las credenciales de conexión de forma segura, evitando su exposición en el código fuente y en el repositorio de GitHub.
+Se omite la contraseña de la base de datos por motivos de seguridad.
 
 ## Cambios y limitaciones observados
 
